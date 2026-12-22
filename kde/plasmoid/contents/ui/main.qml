@@ -36,8 +36,8 @@ PlasmoidItem {
         return out;
     }
 
-    switchWidth: Kirigami.Units.gridUnit * 16
-    switchHeight: Kirigami.Units.gridUnit * 20
+    switchWidth: Kirigami.Units.gridUnit * 14
+    switchHeight: Kirigami.Units.gridUnit * 17
 
     toolTipMainText: i18n("Google Authenticator")
     toolTipSubText: accounts.length === 1
@@ -160,7 +160,7 @@ PlasmoidItem {
     }
 
     onExpandedChanged: {
-        if (expanded) {
+        if (root.expanded) {
             activePanel = "list";
             nowMs = Date.now();
             reloadAccounts();
@@ -175,14 +175,57 @@ PlasmoidItem {
 
     compactRepresentation: MouseArea {
         id: compactRoot
+        readonly property bool isVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+        readonly property int targetIconSize: 19
+        readonly property int effectiveIconSize: isVertical
+            ? Math.min(targetIconSize, Math.max(12, width - 4))
+            : Math.min(targetIconSize, Math.max(12, height - 4))
+
+        Layout.minimumWidth: isVertical ? -1 : (effectiveIconSize + Kirigami.Units.smallSpacing * 3)
+        Layout.preferredWidth: isVertical ? -1 : Layout.minimumWidth
+        Layout.maximumWidth: isVertical ? -1 : Layout.minimumWidth
+        Layout.fillWidth: isVertical
+
+        Layout.minimumHeight: isVertical ? (effectiveIconSize + Kirigami.Units.smallSpacing * 3) : -1
+        Layout.preferredHeight: isVertical ? Layout.minimumHeight : -1
+        Layout.maximumHeight: isVertical ? Layout.minimumHeight : -1
+        Layout.fillHeight: !isVertical
+
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.PointingHandCursor
         onClicked: root.expanded = !root.expanded
+
+        Rectangle {
+            anchors.fill: parent
+            anchors.topMargin: compactRoot.isVertical ? 0 : 2
+            anchors.bottomMargin: compactRoot.isVertical ? 0 : 2
+            anchors.leftMargin: compactRoot.isVertical ? 2 : 0
+            anchors.rightMargin: compactRoot.isVertical ? 2 : 0
+            radius: Kirigami.Units.cornerRadius
+            color: {
+                if (root.expanded) {
+                    return Qt.alpha(Kirigami.Theme.highlightColor, 0.18);
+                }
+                if (compactRoot.containsMouse) {
+                    return Qt.alpha(Kirigami.Theme.textColor, 0.09);
+                }
+                return "transparent";
+            }
+            border.width: root.expanded ? 1 : 0
+            border.color: Kirigami.Theme.highlightColor
+
+            Behavior on color {
+                ColorAnimation { duration: Kirigami.Units.shortDuration }
+            }
+        }
 
         Kirigami.Icon {
             anchors.centerIn: parent
-            width: Math.min(parent.width, parent.height, Kirigami.Units.iconSizes.medium)
-            height: width
+            implicitWidth: compactRoot.effectiveIconSize
+            implicitHeight: compactRoot.effectiveIconSize
+            width: compactRoot.effectiveIconSize
+            height: compactRoot.effectiveIconSize
             source: Qt.resolvedUrl("../images/gauth-symbolic.svg")
             isMask: true
             active: compactRoot.containsMouse
@@ -191,10 +234,10 @@ PlasmoidItem {
     }
 
     fullRepresentation: PlasmaExtras.Representation {
-        Layout.preferredWidth: Kirigami.Units.gridUnit * 20
-        Layout.preferredHeight: Kirigami.Units.gridUnit * 28
-        Layout.minimumWidth: Kirigami.Units.gridUnit * 17
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 20
+        Layout.preferredWidth: Kirigami.Units.gridUnit * 17
+        Layout.preferredHeight: Math.round(Kirigami.Units.gridUnit * 23.8)
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 15
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 17
         collapseMarginsHint: true
 
         // Native Plasma 6 shaded Breeze header bar (matches Networks, Bluetooth, Volume)
@@ -280,6 +323,7 @@ PlasmoidItem {
                 visible: root.activePanel === "drawer"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                contentWidth: availableWidth
 
                 ColumnLayout {
                     width: parent.width
@@ -335,6 +379,7 @@ PlasmoidItem {
                 visible: root.activePanel === "add"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                contentWidth: availableWidth
 
                 ColumnLayout {
                     width: parent.width
@@ -526,6 +571,7 @@ PlasmoidItem {
                     Layout.fillWidth: true
                     opacity: 0.72
                     font: Kirigami.Theme.smallFont
+                    elide: Text.ElideRight
                     text: root.accounts.length === 1
                         ? i18n("1 account")
                         : i18n("%1 accounts", root.accounts.length)

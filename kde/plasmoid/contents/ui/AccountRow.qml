@@ -57,7 +57,7 @@ Rectangle {
         return palette[Math.abs(hash) % palette.length];
     }
 
-    implicitHeight: contentCol.implicitHeight + Kirigami.Units.smallSpacing * 2
+    implicitHeight: contentCol.implicitHeight + Kirigami.Units.smallSpacing * 3
     height: implicitHeight
     clip: true
     color: justCopied
@@ -153,7 +153,7 @@ Rectangle {
                             visible: rowRoot.accIssuer !== ""
                             text: rowRoot.accIssuer
                             textFormat: Text.PlainText
-                            font.bold: true
+                            font.weight: Font.DemiBold
                             elide: Text.ElideRight
                             Layout.fillWidth: rowRoot.accName === ""
                             Layout.maximumWidth: rowRoot.accName !== "" ? Math.max(80, cardCol.width * 0.52) : cardCol.width
@@ -164,7 +164,7 @@ Rectangle {
                             visible: rowRoot.accName !== ""
                             text: rowRoot.accIssuer !== "" ? "(" + rowRoot.accName + ")" : rowRoot.accName
                             textFormat: Text.PlainText
-                            font.bold: rowRoot.accIssuer === ""
+                            font.weight: rowRoot.accIssuer === "" ? Font.DemiBold : Font.Normal
                             opacity: rowRoot.accIssuer !== "" ? 0.68 : 1.0
                             elide: Text.ElideRight
                             Layout.fillWidth: true
@@ -205,7 +205,7 @@ Rectangle {
                                 ? Kirigami.Theme.disabledTextColor
                                 : (rowRoot.expiring ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.highlightColor)
                             font.pointSize: Math.max(16, Math.round((Kirigami.Theme.defaultFont.pointSize > 0 ? Kirigami.Theme.defaultFont.pointSize : 10) * 1.85))
-                            font.bold: true
+                            font.weight: Font.DemiBold
                             font.letterSpacing: 1.2
                             font.family: Kirigami.Theme.fixedWidthFont.family
                             elide: Text.ElideRight
