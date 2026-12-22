@@ -47,18 +47,24 @@ Rectangle {
     }
 
     function avatarColor(text) {
-        var palette = ["#4285f4", "#ea4335", "#fbbc04", "#34a853", "#a142f4", "#24c1e0", "#fa7b17", "#f538a0"];
+        var palette = ["#3daee9", "#da4453", "#f67400", "#27ae60", "#9b59b6", "#1abc9c", "#fdbc4b", "#e91e63"];
         var hash = 0;
         var s = String(text || "A");
         for (var i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
         return palette[Math.abs(hash) % palette.length];
     }
 
-    implicitHeight: contentCol.implicitHeight + 10
+    implicitHeight: contentCol.implicitHeight + Kirigami.Units.smallSpacing * 2
     color: justCopied
-        ? Qt.rgba(0.506, 0.788, 0.584, 0.16)
-        : (cardHover.hovered ? Qt.rgba(1, 1, 1, 0.06) : "transparent")
-    radius: 10
+        ? Qt.rgba(Kirigami.Theme.positiveTextColor.r, Kirigami.Theme.positiveTextColor.g, Kirigami.Theme.positiveTextColor.b, 0.16)
+        : (cardHover.hovered
+            ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.12)
+            : "transparent")
+    radius: Kirigami.Units.smallSpacing * 1.5
+
+    Behavior on color {
+        ColorAnimation { duration: Kirigami.Units.shortDuration }
+    }
 
     Timer {
         id: copiedTimer
@@ -77,12 +83,12 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 6
-        spacing: 4
+        anchors.margins: Kirigami.Units.smallSpacing * 1.5
+        spacing: Kirigami.Units.smallSpacing
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 6
+            spacing: Kirigami.Units.smallSpacing * 1.5
 
             // Clickable card area
             Item {
@@ -113,7 +119,7 @@ Rectangle {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 7
+                        spacing: Kirigami.Units.smallSpacing * 1.5
 
                         Rectangle {
                             visible: rowRoot.showIssuerIcons
@@ -141,12 +147,12 @@ Rectangle {
                                 return "<b>" + (iss || nm) + "</b>";
                             }
                             textFormat: Text.StyledText
-                            font.pixelSize: 13
+                            font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.0)
                         }
 
                         Rectangle {
                             visible: rowRoot.justCopied
-                            color: Qt.rgba(0.506, 0.788, 0.584, 0.22)
+                            color: Qt.rgba(Kirigami.Theme.positiveTextColor.r, Kirigami.Theme.positiveTextColor.g, Kirigami.Theme.positiveTextColor.b, 0.20)
                             radius: 9
                             implicitWidth: copiedLbl.implicitWidth + 12
                             implicitHeight: 18
@@ -155,7 +161,7 @@ Rectangle {
                                 id: copiedLbl
                                 anchors.centerIn: parent
                                 text: i18n("Copied")
-                                color: "#81c995"
+                                color: Kirigami.Theme.positiveTextColor
                                 font.pixelSize: 10
                                 font.bold: true
                             }
@@ -164,18 +170,18 @@ Rectangle {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Kirigami.Units.smallSpacing * 2
 
                         Text {
                             Layout.fillWidth: true
                             text: rowRoot.displayCode
                             color: (rowRoot.hideCodes && !rowRoot.tempRevealed)
                                 ? Kirigami.Theme.disabledTextColor
-                                : (rowRoot.expiring ? "#f28b82" : "#8ab4f8")
+                                : (rowRoot.expiring ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.highlightColor)
                             font.pixelSize: 26
                             font.weight: Font.Medium
                             font.letterSpacing: 1.5
-                            font.family: "monospace"
+                            font.family: Kirigami.Theme.fixedWidthFont.family
                         }
 
                         PieTimer {
@@ -187,9 +193,10 @@ Rectangle {
                         Rectangle {
                             visible: rowRoot.accountData.type === "hotp"
                             color: "transparent"
-                            border.color: Qt.rgba(1, 1, 1, 0.2)
+                            border.color: Kirigami.Theme.disabledTextColor
                             border.width: 1
                             radius: 4
+                            opacity: 0.7
                             implicitWidth: hotpLbl.implicitWidth + 8
                             implicitHeight: 18
 
@@ -213,8 +220,8 @@ Rectangle {
 
                 PlasmaComponents3.ToolButton {
                     icon.name: "overflow-menu"
-                    implicitWidth: 26
-                    implicitHeight: 26
+                    implicitWidth: 28
+                    implicitHeight: 28
                     PlasmaComponents3.ToolTip.text: i18n("Account options")
                     PlasmaComponents3.ToolTip.visible: hovered
                     onClicked: {
@@ -226,8 +233,8 @@ Rectangle {
                 PlasmaComponents3.ToolButton {
                     visible: rowRoot.accountData.type === "hotp"
                     icon.name: "view-refresh"
-                    implicitWidth: 26
-                    implicitHeight: 26
+                    implicitWidth: 28
+                    implicitHeight: 28
                     PlasmaComponents3.ToolTip.text: i18n("Generate next HOTP code")
                     PlasmaComponents3.ToolTip.visible: hovered
                     onClicked: rowRoot.hotpRefreshRequested(rowRoot.accountData)
@@ -239,12 +246,11 @@ Rectangle {
         RowLayout {
             visible: rowRoot.actionsOpen && !rowRoot.confirmDelete
             Layout.fillWidth: true
-            spacing: 4
+            spacing: Kirigami.Units.smallSpacing
 
             PlasmaComponents3.Button {
                 text: i18n("QR")
                 icon.name: "view-barcode-qr"
-                flat: false
                 onClicked: {
                     rowRoot.actionsOpen = false;
                     rowRoot.showQrRequested(rowRoot.accountData);
@@ -290,12 +296,12 @@ Rectangle {
         RowLayout {
             visible: rowRoot.actionsOpen && rowRoot.confirmDelete
             Layout.fillWidth: true
-            spacing: 6
+            spacing: Kirigami.Units.smallSpacing * 1.5
 
             PlasmaComponents3.Label {
                 Layout.fillWidth: true
                 text: i18n("Delete this account?")
-                color: "#f28b82"
+                color: Kirigami.Theme.negativeTextColor
                 font.bold: true
             }
 
@@ -315,12 +321,11 @@ Rectangle {
             }
         }
 
-        // Subtle row divider
-        Rectangle {
+        // Native theme-adaptive Breeze separator
+        Kirigami.Separator {
             Layout.fillWidth: true
             Layout.topMargin: 2
-            height: 1
-            color: Qt.rgba(1, 1, 1, 0.07)
+            opacity: 0.55
         }
     }
 }

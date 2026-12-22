@@ -4,6 +4,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasma5support as Plasma5Support
 
 PlasmoidItem {
@@ -184,351 +185,344 @@ PlasmoidItem {
             height: width
             source: Qt.resolvedUrl("../images/gauth-symbolic.svg")
             isMask: true
+            active: compactRoot.containsMouse
             color: Kirigami.Theme.textColor
         }
     }
 
-    fullRepresentation: Item {
-        Layout.preferredWidth: 364
-        Layout.preferredHeight: 520
-        Layout.minimumWidth: 320
-        Layout.minimumHeight: 380
+    fullRepresentation: PlasmaExtras.Representation {
+        Layout.preferredWidth: Kirigami.Units.gridUnit * 20
+        Layout.preferredHeight: Kirigami.Units.gridUnit * 28
+        Layout.minimumWidth: Kirigami.Units.gridUnit * 17
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 20
+        collapseMarginsHint: true
 
-        ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: 8
-            spacing: 6
+        // Native Plasma 6 shaded Breeze header bar (matches Networks, Bluetooth, Volume)
+        header: PlasmaExtras.PlasmoidHeading {
+            contentItem: ColumnLayout {
+                spacing: Kirigami.Units.smallSpacing
 
-            // Header bar (matching Google Authenticator mobile & GNOME extension)
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 4
-
-                PlasmaComponents3.ToolButton {
-                    icon.name: "application-menu"
-                    checked: root.activePanel === "drawer"
-                    PlasmaComponents3.ToolTip.text: i18n("Transfer & Manage")
-                    PlasmaComponents3.ToolTip.visible: hovered
-                    onClicked: root.activePanel = (root.activePanel === "drawer" ? "list" : "drawer")
-                }
-
-                Item { Layout.fillWidth: true }
-
-                Image {
-                    source: Qt.resolvedUrl("../images/gauth-color.svg")
-                    sourceSize.width: 20
-                    sourceSize.height: 20
-                    width: 20
-                    height: 20
-                }
-
-                PlasmaComponents3.Label {
-                    text: i18n("Authenticator")
-                    font.pixelSize: 15
-                    font.weight: Font.DemiBold
-                }
-
-                Item { Layout.fillWidth: true }
-
-                PlasmaComponents3.ToolButton {
-                    icon.name: Plasmoid.configuration.hideCodes ? "password-show-off" : "password-show-on"
-                    PlasmaComponents3.ToolTip.text: Plasmoid.configuration.hideCodes
-                        ? i18n("Show codes")
-                        : i18n("Hide codes (privacy mode)")
-                    PlasmaComponents3.ToolTip.visible: hovered
-                    onClicked: Plasmoid.configuration.hideCodes = !Plasmoid.configuration.hideCodes
-                }
-
-                PlasmaComponents3.ToolButton {
-                    icon.name: "list-add"
-                    checked: root.activePanel === "add"
-                    PlasmaComponents3.ToolTip.text: i18n("Add account")
-                    PlasmaComponents3.ToolTip.visible: hovered
-                    onClicked: root.activePanel = (root.activePanel === "add" ? "list" : "add")
-                }
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                height: 1
-                color: Qt.rgba(1, 1, 1, 0.08)
-            }
-
-            // Navigation Drawer (Transfer & Manage)
-            ColumnLayout {
-                visible: root.activePanel === "drawer"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: 6
-
-                PlasmaComponents3.Label {
-                    text: i18n("TRANSFER & MANAGE")
-                    font.pixelSize: 11
-                    font.bold: true
-                    opacity: 0.65
-                }
-
-                Repeater {
-                    model: [
-                        { icon: "camera-photo", title: i18n("Import from phone (Transfer QR)"), sub: i18n("Scan Google Authenticator export QR with webcam"), mode: "webcam" },
-                        { icon: "view-barcode-qr", title: i18n("Export accounts to phone"), sub: i18n("Show Transfer QR codes for Google Authenticator"), mode: "export" },
-                        { icon: "spectacle", title: i18n("Scan QR from screen"), sub: i18n("Capture a QR code anywhere on your desktop"), mode: "screen" },
-                        { icon: "image-x-generic", title: i18n("Import QR from image file"), sub: i18n("Open a screenshot or photo of a QR code"), mode: "image" },
-                        { icon: "document-edit", title: i18n("Manage & reorder accounts"), sub: i18n("Edit labels, reorder, or inspect accounts"), mode: "manage" }
-                    ]
-
-                    PlasmaComponents3.ItemDelegate {
-                        Layout.fillWidth: true
-                        icon.name: modelData.icon
-                        text: modelData.title
-                        onClicked: {
-                            root.activePanel = "list";
-                            root.launchHelper(modelData.mode, "");
-                        }
-                    }
-                }
-
-                PlasmaComponents3.ItemDelegate {
+                RowLayout {
                     Layout.fillWidth: true
-                    icon.name: "configure"
-                    text: i18n("Widget settings")
-                    onClicked: {
-                        root.activePanel = "list";
-                        var act = Plasmoid.internalAction("configure");
-                        if (act) act.trigger();
+                    spacing: Kirigami.Units.smallSpacing
+
+                    PlasmaComponents3.ToolButton {
+                        icon.name: "application-menu"
+                        checked: root.activePanel === "drawer"
+                        PlasmaComponents3.ToolTip.text: i18n("Transfer & Manage")
+                        PlasmaComponents3.ToolTip.visible: hovered
+                        onClicked: root.activePanel = (root.activePanel === "drawer" ? "list" : "drawer")
+                    }
+
+                    Item { Layout.fillWidth: true }
+
+                    Image {
+                        source: Qt.resolvedUrl("../images/gauth-color.svg")
+                        sourceSize.width: 20
+                        sourceSize.height: 20
+                        width: 20
+                        height: 20
+                    }
+
+                    Kirigami.Heading {
+                        level: 4
+                        text: i18n("Authenticator")
+                    }
+
+                    Item { Layout.fillWidth: true }
+
+                    PlasmaComponents3.ToolButton {
+                        icon.name: Plasmoid.configuration.hideCodes ? "password-show-off" : "password-show-on"
+                        PlasmaComponents3.ToolTip.text: Plasmoid.configuration.hideCodes
+                            ? i18n("Show codes")
+                            : i18n("Hide codes (privacy mode)")
+                        PlasmaComponents3.ToolTip.visible: hovered
+                        onClicked: Plasmoid.configuration.hideCodes = !Plasmoid.configuration.hideCodes
+                    }
+
+                    PlasmaComponents3.ToolButton {
+                        icon.name: "list-add"
+                        checked: root.activePanel === "add"
+                        PlasmaComponents3.ToolTip.text: i18n("Add account")
+                        PlasmaComponents3.ToolTip.visible: hovered
+                        onClicked: root.activePanel = (root.activePanel === "add" ? "list" : "add")
                     }
                 }
 
-                Item { Layout.fillHeight: true }
-            }
-
-            // Quick Add Panel (+)
-            ColumnLayout {
-                visible: root.activePanel === "add"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: 6
-
-                PlasmaComponents3.Label {
-                    text: i18n("ADD ACCOUNT")
-                    font.pixelSize: 11
-                    font.bold: true
-                    opacity: 0.65
-                }
-
-                Repeater {
-                    model: [
-                        { icon: "camera-photo", title: i18n("Scan a QR code (Webcam)"), mode: "webcam" },
-                        { icon: "spectacle", title: i18n("Scan QR from screen"), mode: "screen" },
-                        { icon: "image-x-generic", title: i18n("Import QR from image"), mode: "image" },
-                        { icon: "dialog-password", title: i18n("Enter a setup key"), mode: "manual" }
-                    ]
-
-                    PlasmaComponents3.ItemDelegate {
-                        Layout.fillWidth: true
-                        icon.name: modelData.icon
-                        text: modelData.title
-                        onClicked: {
-                            root.activePanel = "list";
-                            root.launchHelper(modelData.mode, "");
-                        }
-                    }
-                }
-
-                Item { Layout.fillHeight: true }
-            }
-
-            // Main Account List View
-            ColumnLayout {
-                visible: root.activePanel === "list"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: 6
-
-                // Search bar (native Plasma 6 Kirigami.SearchField)
+                // Native Plasma 6 search field tucked cleanly inside the heading bar
                 Kirigami.SearchField {
                     id: searchField
-                    visible: root.accounts.length > 0
+                    visible: root.activePanel === "list" && root.accounts.length > 0
                     Layout.fillWidth: true
                     placeholderText: i18n("Search accounts…")
                     text: root.searchQuery
                     onTextChanged: root.searchQuery = text
                 }
+            }
+        }
 
-                // Error state
+        // Main content area
+        contentItem: ColumnLayout {
+            spacing: Kirigami.Units.smallSpacing
+
+            // Native Kirigami inline toast banner
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                Layout.margins: Kirigami.Units.smallSpacing
+                type: Kirigami.MessageType.Positive
+                visible: root.toastMessage !== ""
+                text: root.toastMessage
+            }
+
+            // Navigation Drawer (Transfer & Manage)
+            PlasmaComponents3.ScrollView {
+                visible: root.activePanel === "drawer"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
                 ColumnLayout {
-                    visible: root.loadError !== ""
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    spacing: 10
+                    width: parent.width
+                    spacing: 2
 
-                    Item { Layout.fillHeight: true }
                     PlasmaComponents3.Label {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: i18n("Could not read KWallet / Secret Service")
+                        Layout.margins: Kirigami.Units.smallSpacing * 2
+                        text: i18n("TRANSFER & MANAGE")
+                        font.pixelSize: 11
                         font.bold: true
+                        opacity: 0.65
                     }
-                    PlasmaComponents3.Label {
+
+                    Repeater {
+                        model: [
+                            { icon: "camera-photo", title: i18n("Import from phone (Transfer QR)"), mode: "webcam" },
+                            { icon: "view-barcode-qr", title: i18n("Export accounts to phone"), mode: "export" },
+                            { icon: "spectacle", title: i18n("Scan QR from screen"), mode: "screen" },
+                            { icon: "image-x-generic", title: i18n("Import QR from image file"), mode: "image" },
+                            { icon: "document-edit", title: i18n("Manage & reorder accounts"), mode: "manage" }
+                        ]
+
+                        PlasmaComponents3.ItemDelegate {
+                            Layout.fillWidth: true
+                            icon.name: modelData.icon
+                            text: modelData.title
+                            onClicked: {
+                                root.activePanel = "list";
+                                root.launchHelper(modelData.mode, "");
+                            }
+                        }
+                    }
+
+                    Kirigami.Separator {
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.WordWrap
-                        opacity: 0.72
-                        text: root.loadError
+                        Layout.margins: Kirigami.Units.smallSpacing
                     }
-                    PlasmaComponents3.Button {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: i18n("Retry")
+
+                    PlasmaComponents3.ItemDelegate {
+                        Layout.fillWidth: true
+                        icon.name: "configure"
+                        text: i18n("Configure Authenticator…")
+                        onClicked: {
+                            root.activePanel = "list";
+                            var act = Plasmoid.internalAction("configure");
+                            if (act) act.trigger();
+                        }
+                    }
+                }
+            }
+
+            // Quick Add Panel (+)
+            PlasmaComponents3.ScrollView {
+                visible: root.activePanel === "add"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                ColumnLayout {
+                    width: parent.width
+                    spacing: 2
+
+                    PlasmaComponents3.Label {
+                        Layout.margins: Kirigami.Units.smallSpacing * 2
+                        text: i18n("ADD ACCOUNT")
+                        font.pixelSize: 11
+                        font.bold: true
+                        opacity: 0.65
+                    }
+
+                    Repeater {
+                        model: [
+                            { icon: "camera-photo", title: i18n("Scan a QR code (Webcam)"), mode: "webcam" },
+                            { icon: "spectacle", title: i18n("Scan QR from screen"), mode: "screen" },
+                            { icon: "image-x-generic", title: i18n("Import QR from image"), mode: "image" },
+                            { icon: "dialog-password", title: i18n("Enter a setup key"), mode: "manual" }
+                        ]
+
+                        PlasmaComponents3.ItemDelegate {
+                            Layout.fillWidth: true
+                            icon.name: modelData.icon
+                            text: modelData.title
+                            onClicked: {
+                                root.activePanel = "list";
+                                root.launchHelper(modelData.mode, "");
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Error state (native PlasmaExtras.PlaceholderMessage)
+            Item {
+                visible: root.activePanel === "list" && root.loadError !== ""
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                PlasmaExtras.PlaceholderMessage {
+                    anchors.centerIn: parent
+                    width: parent.width - (Kirigami.Units.largeSpacing * 4)
+                    iconName: "dialog-error"
+                    text: i18n("Could not read KWallet / Secret Service")
+                    explanation: root.loadError
+                    helpfulAction: Kirigami.Action {
                         icon.name: "view-refresh"
-                        onClicked: root.reloadAccounts()
+                        text: i18n("Retry")
+                        onTriggered: root.reloadAccounts()
                     }
-                    Item { Layout.fillHeight: true }
+                }
+            }
+
+            // Empty state (native PlasmaExtras.PlaceholderMessage + quick actions)
+            ColumnLayout {
+                visible: root.activePanel === "list" && root.loadError === "" && root.accounts.length === 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.margins: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.mediumSpacing
+
+                Item { Layout.fillHeight: true }
+
+                PlasmaExtras.PlaceholderMessage {
+                    Layout.fillWidth: true
+                    iconName: "security-high"
+                    text: i18n("Link Google Authenticator")
+                    explanation: i18n("On your phone, open Google Authenticator → Menu → Transfer accounts → Export accounts, then scan the QR code here.")
                 }
 
-                // Empty state
-                ColumnLayout {
-                    visible: root.loadError === "" && root.accounts.length === 0
+                PlasmaComponents3.Button {
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    spacing: 10
+                    text: i18n("Import from Phone (Webcam QR)")
+                    icon.name: "camera-photo"
+                    highlighted: true
+                    onClicked: root.launchHelper("webcam", "")
+                }
 
-                    Item { Layout.fillHeight: true }
-                    Image {
-                        Layout.alignment: Qt.AlignHCenter
-                        source: Qt.resolvedUrl("../images/gauth-color.svg")
-                        sourceSize.width: 46
-                        sourceSize.height: 46
-                        width: 46
-                        height: 46
-                    }
-                    PlasmaComponents3.Label {
-                        Layout.alignment: Qt.AlignHCenter
-                        text: i18n("Link Google Authenticator")
-                        font.pixelSize: 15
-                        font.bold: true
-                    }
-                    PlasmaComponents3.Label {
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing * 2
+
+                    PlasmaComponents3.Button {
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignHCenter
-                        wrapMode: Text.WordWrap
-                        opacity: 0.72
-                        font.pixelSize: 12
-                        text: i18n("On your phone, open Google Authenticator → Menu → Transfer accounts → Export accounts, then scan the QR code here.")
+                        text: i18n("Scan Screen")
+                        icon.name: "spectacle"
+                        onClicked: root.launchHelper("screen", "")
                     }
                     PlasmaComponents3.Button {
                         Layout.fillWidth: true
-                        text: i18n("Import from Phone (Webcam QR)")
-                        icon.name: "camera-photo"
-                        highlighted: true
-                        onClicked: root.launchHelper("webcam", "")
+                        text: i18n("Setup Key")
+                        icon.name: "dialog-password"
+                        onClicked: root.launchHelper("manual", "")
                     }
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        PlasmaComponents3.Button {
-                            Layout.fillWidth: true
-                            text: i18n("Scan Screen")
-                            onClicked: root.launchHelper("screen", "")
-                        }
-                        PlasmaComponents3.Button {
-                            Layout.fillWidth: true
-                            text: i18n("Setup Key")
-                            onClicked: root.launchHelper("manual", "")
-                        }
-                    }
-                    Item { Layout.fillHeight: true }
                 }
 
-                // Scrollable account cards
-                PlasmaComponents3.ScrollView {
-                    visible: root.loadError === "" && root.accounts.length > 0
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
+                Item { Layout.fillHeight: true }
+            }
+
+            // No search results state
+            Item {
+                visible: root.activePanel === "list" && root.loadError === "" && root.accounts.length > 0 && root.filteredAccounts.length === 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+
+                PlasmaExtras.PlaceholderMessage {
+                    anchors.centerIn: parent
+                    width: parent.width - (Kirigami.Units.largeSpacing * 4)
+                    iconName: "edit-find"
+                    text: i18n("No matching accounts")
+                    explanation: i18n("No accounts match \"%1\"", root.searchQuery)
+                }
+            }
+
+            // Scrollable account cards
+            PlasmaComponents3.ScrollView {
+                visible: root.activePanel === "list" && root.loadError === "" && root.filteredAccounts.length > 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+
+                ListView {
+                    id: accountListView
+                    model: root.filteredAccounts
+                    leftMargin: Kirigami.Units.smallSpacing
+                    rightMargin: Kirigami.Units.smallSpacing
+                    topMargin: Kirigami.Units.smallSpacing
+                    bottomMargin: Kirigami.Units.smallSpacing
+                    spacing: 2
                     clip: true
 
-                    ListView {
-                        id: accountListView
-                        model: root.filteredAccounts
-                        spacing: 2
-                        clip: true
+                    delegate: AccountRow {
+                        width: accountListView.width - (Kirigami.Units.smallSpacing * 2)
+                        accountData: modelData
+                        nowMs: root.nowMs
+                        hideCodes: Plasmoid.configuration.hideCodes
+                        showIssuerIcons: Plasmoid.configuration.showIssuerIcons
+                        canMoveUp: root.searchQuery === "" && index > 0
+                        canMoveDown: root.searchQuery === "" && index < root.accounts.length - 1
 
-                        delegate: AccountRow {
-                            width: accountListView.width
-                            accountData: modelData
-                            nowMs: root.nowMs
-                            hideCodes: Plasmoid.configuration.hideCodes
-                            showIssuerIcons: Plasmoid.configuration.showIssuerIcons
-                            canMoveUp: root.searchQuery === "" && index > 0
-                            canMoveDown: root.searchQuery === "" && index < root.accounts.length - 1
-
-                            onCopyRequested: function(account, code) {
-                                root.copyToClipboard(code);
-                                if (Plasmoid.configuration.showCopyToast) {
-                                    root.showToast(i18n("Copied code for %1", account.issuer || account.name));
-                                }
-                                if (Plasmoid.configuration.closeOnCopy) {
-                                    root.expanded = false;
-                                }
+                        onCopyRequested: function(account, code) {
+                            root.copyToClipboard(code);
+                            if (Plasmoid.configuration.showCopyToast) {
+                                root.showToast(i18n("Copied code for %1", account.issuer || account.name));
                             }
-                            onHotpRefreshRequested: function(account) {
-                                if (root.isSafeId(account.id)) {
-                                    root.runCli("increment-hotp " + account.id);
-                                    root.showToast(i18n("Generated next code for %1", account.issuer || account.name));
-                                }
+                            if (Plasmoid.configuration.closeOnCopy) {
+                                root.expanded = false;
                             }
-                            onShowQrRequested: function(account) {
-                                root.launchHelper("export", account.id);
+                        }
+                        onHotpRefreshRequested: function(account) {
+                            if (root.isSafeId(account.id)) {
+                                root.runCli("increment-hotp " + account.id);
+                                root.showToast(i18n("Generated next code for %1", account.issuer || account.name));
                             }
-                            onEditRequested: function(account) {
-                                root.launchHelper("edit", account.id);
+                        }
+                        onShowQrRequested: function(account) {
+                            root.launchHelper("export", account.id);
+                        }
+                        onEditRequested: function(account) {
+                            root.launchHelper("edit", account.id);
+                        }
+                        onMoveRequested: function(account, delta) {
+                            if (root.isSafeId(account.id)) {
+                                root.runCli("move " + account.id + " " + (delta < 0 ? "-1" : "1"));
                             }
-                            onMoveRequested: function(account, delta) {
-                                if (root.isSafeId(account.id)) {
-                                    root.runCli("move " + account.id + " " + (delta < 0 ? "-1" : "1"));
-                                }
-                            }
-                            onDeleteRequested: function(account) {
-                                if (root.isSafeId(account.id)) {
-                                    root.runCli("delete " + account.id);
-                                    root.showToast(i18n("Removed %1", account.issuer || account.name));
-                                }
+                        }
+                        onDeleteRequested: function(account) {
+                            if (root.isSafeId(account.id)) {
+                                root.runCli("delete " + account.id);
+                                root.showToast(i18n("Removed %1", account.issuer || account.name));
                             }
                         }
                     }
                 }
             }
+        }
 
-            // Toast snackbar
-            Rectangle {
-                visible: root.toastMessage !== ""
-                Layout.fillWidth: true
-                radius: 8
-                color: Qt.rgba(0.18, 0.19, 0.21, 0.95)
-                border.color: Qt.rgba(0.54, 0.71, 0.97, 0.35)
-                border.width: 1
-                implicitHeight: toastLbl.implicitHeight + 12
+        // Native Plasma 6 shaded Breeze footer bar
+        footer: PlasmaExtras.PlasmoidHeading {
+            position: PlasmaExtras.PlasmoidHeading.Footer
 
-                PlasmaComponents3.Label {
-                    id: toastLbl
-                    anchors.centerIn: parent
-                    text: root.toastMessage
-                    font.pixelSize: 12
-                }
-            }
-
-            // Footer
-            Rectangle {
-                Layout.fillWidth: true
-                height: 1
-                color: Qt.rgba(1, 1, 1, 0.08)
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 6
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.smallSpacing
 
                 PlasmaComponents3.Label {
                     Layout.fillWidth: true
-                    opacity: 0.68
+                    opacity: 0.72
                     font.pixelSize: 12
                     text: root.accounts.length === 1
                         ? i18n("1 account")

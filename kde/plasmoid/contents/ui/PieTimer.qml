@@ -1,9 +1,12 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
 
 Canvas {
     id: pie
     property real fraction: 1.0
     property bool expiring: false
+    property color normalColor: Kirigami.Theme.highlightColor
+    property color warningColor: Kirigami.Theme.negativeTextColor
 
     implicitWidth: 24
     implicitHeight: 24
@@ -12,6 +15,8 @@ Canvas {
 
     onFractionChanged: requestPaint()
     onExpiringChanged: requestPaint()
+    onNormalColorChanged: requestPaint()
+    onWarningColorChanged: requestPaint()
 
     onPaint: {
         var ctx = getContext("2d");
@@ -21,10 +26,12 @@ Canvas {
         var radius = Math.min(cx, cy) - 2;
         if (radius <= 0) return;
 
-        // Subtle outer track ring
+        var c = expiring ? warningColor : normalColor;
+
+        // Subtle outer track ring adapting to active Breeze / Kirigami theme
         ctx.beginPath();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = expiring ? "rgba(242, 139, 130, 0.28)" : "rgba(138, 180, 248, 0.24)";
+        ctx.strokeStyle = Qt.rgba(c.r, c.g, c.b, 0.26);
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.stroke();
 
@@ -38,7 +45,7 @@ Canvas {
             var endAngle = startBase + twoPi;
 
             ctx.beginPath();
-            ctx.fillStyle = expiring ? "#f28b82" : "#8ab4f8";
+            ctx.fillStyle = Qt.rgba(c.r, c.g, c.b, 0.95);
             ctx.moveTo(cx, cy);
             ctx.arc(cx, cy, radius - 1, startAngle, endAngle);
             ctx.closePath();

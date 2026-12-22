@@ -225,7 +225,7 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
             'On your phone: Google Authenticator → Menu (☰) → Transfer accounts → Export accounts → hold each QR code up to your webcam.'
         )
         banner.setWordWrap(True)
-        banner.setStyleSheet('padding: 10px; border-radius: 8px; background: rgba(138, 180, 248, 0.14);')
+        banner.setStyleSheet('padding: 10px; border-radius: 8px; background: palette(alternate-base); border: 1px solid palette(mid);')
         lay.addWidget(banner)
 
         ctrl = QtWidgets.QHBoxLayout()
@@ -253,7 +253,7 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
         self._cam_view.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self._cam_view.setMinimumHeight(280)
         self._cam_view.setStyleSheet(
-            'background: #111317; border-radius: 10px; border: 2px solid rgba(138, 180, 248, 0.45);'
+            'background: palette(base); border-radius: 10px; border: 2px solid palette(highlight);'
         )
         lay.addWidget(self._cam_view, 1)
 
@@ -351,11 +351,11 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
                 last_err = str(exc)
 
         if updated and last_info:
-            self._cam_view.setStyleSheet('background: #111317; border-radius: 10px; border: 3px solid #34a853;')
+            self._cam_view.setStyleSheet('background: palette(base); border-radius: 10px; border: 3px solid #27ae60;')
             QtCore.QTimer.singleShot(
                 700,
                 lambda: self._cam_view.setStyleSheet(
-                    'background: #111317; border-radius: 10px; border: 2px solid rgba(138, 180, 248, 0.45);'
+                    'background: palette(base); border-radius: 10px; border: 2px solid palette(highlight);'
                 ),
             )
             self._refresh_cam_collector_ui(last_info)
@@ -424,7 +424,7 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
             'Capture any 2FA QR code from your browser using KDE Spectacle, or choose saved QR screenshots/photos.'
         )
         desc.setWordWrap(True)
-        desc.setStyleSheet('padding: 10px; border-radius: 8px; background: rgba(138, 180, 248, 0.14);')
+        desc.setStyleSheet('padding: 10px; border-radius: 8px; background: palette(alternate-base); border: 1px solid palette(mid);')
         lay.addWidget(desc)
 
         btn_row = QtWidgets.QHBoxLayout()
@@ -630,7 +630,7 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
         preview_box = QtWidgets.QHBoxLayout()
         self._m_preview_hint = QtWidgets.QLabel('Enter a valid Base32 secret key to preview')
         self._m_preview_code = QtWidgets.QLabel('--- ---')
-        self._m_preview_code.setStyleSheet('font-size: 26px; font-weight: 700; color: #8ab4f8; letter-spacing: 2px;')
+        self._m_preview_code.setStyleSheet('font-size: 26px; font-weight: 700; color: palette(highlight); letter-spacing: 2px;')
         preview_box.addWidget(self._m_preview_hint, 1)
         preview_box.addWidget(self._m_preview_code)
         lay.addLayout(preview_box)
@@ -755,7 +755,7 @@ class GAuthQtWindow(QtWidgets.QMainWindow):
             'Menu (☰) → Transfer accounts → Import accounts.'
         )
         banner.setWordWrap(True)
-        banner.setStyleSheet('padding: 10px; border-radius: 8px; background: rgba(138, 180, 248, 0.14);')
+        banner.setStyleSheet('padding: 10px; border-radius: 8px; background: palette(alternate-base); border: 1px solid palette(mid);')
         sel_lay.addWidget(banner)
 
         top = QtWidgets.QHBoxLayout()
