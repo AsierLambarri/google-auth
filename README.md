@@ -23,8 +23,8 @@ A native Linux panel applet for **GNOME Shell (45–48)** and **KDE Plasma 6 (Fe
 Clone the repository and run the auto-detecting installer:
 
 ```bash
-git clone <your-repo-url>
-cd google-authenticator
+git clone https://github.com/AsierLambarri/google-auth.git
+cd google-auth
 ./install.sh
 ```
 

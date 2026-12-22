@@ -12,7 +12,8 @@
     "Id": "org.asier.googleauthenticator",
     "License": "MIT",
     "Name": "Google Authenticator",
-    "Version": "1.0.0"
+    "Version": "1.0.0",
+    "Website": "https://github.com/AsierLambarri/google-auth"
   },
   "X-Plasma-API-Minimum-Version": "6.0",
   "X-Plasma-NotificationArea": "true",
