@@ -8,7 +8,7 @@ import "otp.js" as Otp
 Rectangle {
     id: rowRoot
 
-    required property var accountData
+    property var accountData: ({})
     property real nowMs: Date.now()
     property bool hideCodes: false
     property bool showIssuerIcons: true
@@ -27,11 +27,18 @@ Rectangle {
     property bool justCopied: false
     property bool tempRevealed: false
 
-    readonly property var timing: accountData.type === "totp"
-        ? Otp.getTotpTiming(accountData.period || 30, nowMs)
+    readonly property string accIssuer: (accountData && accountData.issuer) ? String(accountData.issuer) : ""
+    readonly property string accName: (accountData && accountData.name) ? String(accountData.name) : ""
+    readonly property string accType: (accountData && accountData.type) ? String(accountData.type) : "totp"
+    readonly property int accDigits: (accountData && accountData.digits === 8) ? 8 : 6
+    readonly property int accPeriod: (accountData && accountData.period > 0) ? accountData.period : 30
+
+    readonly property var timing: accType === "totp"
+        ? Otp.getTotpTiming(accPeriod, nowMs)
         : ({ remainingSec: 30, fractionRemaining: 1.0 })
-    readonly property bool expiring: accountData.type === "totp" && timing.remainingSec <= 5
+    readonly property bool expiring: accType === "totp" && timing.remainingSec <= 5
     readonly property string rawCode: {
+        if (!accountData || !accountData.secret) return "000000";
         try {
             return Otp.generateAccountCode(accountData, nowMs);
         } catch (e) {
@@ -39,12 +46,8 @@ Rectangle {
         }
     }
     readonly property string displayCode: (hideCodes && !tempRevealed)
-        ? ((accountData.digits === 8) ? "•••• ••••" : "••• •••")
+        ? ((accDigits === 8) ? "•••• ••••" : "••• •••")
         : Otp.formatCode(rawCode)
-
-    function escapeHtml(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
 
     function avatarColor(text) {
         var palette = ["#3daee9", "#da4453", "#f67400", "#27ae60", "#9b59b6", "#1abc9c", "#fdbc4b", "#e91e63"];
@@ -55,6 +58,8 @@ Rectangle {
     }
 
     implicitHeight: contentCol.implicitHeight + Kirigami.Units.smallSpacing * 2
+    height: implicitHeight
+    clip: true
     color: justCopied
         ? Qt.rgba(Kirigami.Theme.positiveTextColor.r, Kirigami.Theme.positiveTextColor.g, Kirigami.Theme.positiveTextColor.b, 0.16)
         : (cardHover.hovered
@@ -93,6 +98,7 @@ Rectangle {
             // Clickable card area
             Item {
                 Layout.fillWidth: true
+                Layout.preferredHeight: cardCol.implicitHeight
                 implicitHeight: cardCol.implicitHeight
 
                 HoverHandler { id: cardHover }
@@ -115,97 +121,125 @@ Rectangle {
                     id: cardCol
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    spacing: 3
+                    anchors.top: parent.top
+                    spacing: Kirigami.Units.smallSpacing
 
+                    // Account header line: Avatar + Issuer + (Account) + Copied badge
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing * 1.5
 
                         Rectangle {
                             visible: rowRoot.showIssuerIcons
-                            width: 22
-                            height: 22
+                            Layout.preferredWidth: 22
+                            Layout.preferredHeight: 22
+                            Layout.minimumWidth: 22
+                            Layout.maximumWidth: 22
+                            Layout.alignment: Qt.AlignVCenter
                             radius: 11
-                            color: rowRoot.avatarColor(rowRoot.accountData.issuer || rowRoot.accountData.name)
+                            color: rowRoot.avatarColor(rowRoot.accIssuer || rowRoot.accName)
 
-                            Text {
+                            PlasmaComponents3.Label {
                                 anchors.centerIn: parent
-                                text: (rowRoot.accountData.issuer || rowRoot.accountData.name || "?").trim().charAt(0).toUpperCase()
+                                text: (rowRoot.accIssuer || rowRoot.accName || "?").trim().charAt(0).toUpperCase()
+                                textFormat: Text.PlainText
                                 color: "#ffffff"
-                                font.pixelSize: 11
+                                font.pointSize: Math.max(8, Math.round(Kirigami.Theme.smallFont.pointSize))
                                 font.bold: true
                             }
                         }
 
                         PlasmaComponents3.Label {
-                            Layout.fillWidth: true
+                            visible: rowRoot.accIssuer !== ""
+                            text: rowRoot.accIssuer
+                            textFormat: Text.PlainText
+                            font.bold: true
                             elide: Text.ElideRight
-                            text: {
-                                var iss = rowRoot.escapeHtml(rowRoot.accountData.issuer || "");
-                                var nm = rowRoot.escapeHtml(rowRoot.accountData.name || "");
-                                if (iss && nm) return "<b>" + iss + "</b> <span style='opacity:0.65'>(" + nm + ")</span>";
-                                return "<b>" + (iss || nm) + "</b>";
-                            }
-                            textFormat: Text.StyledText
-                            font.pixelSize: Math.round(Kirigami.Theme.defaultFont.pixelSize * 1.0)
+                            Layout.fillWidth: rowRoot.accName === ""
+                            Layout.maximumWidth: rowRoot.accName !== "" ? Math.max(80, cardCol.width * 0.52) : cardCol.width
+                            Layout.alignment: Qt.AlignVCenter
+                        }
+
+                        PlasmaComponents3.Label {
+                            visible: rowRoot.accName !== ""
+                            text: rowRoot.accIssuer !== "" ? "(" + rowRoot.accName + ")" : rowRoot.accName
+                            textFormat: Text.PlainText
+                            font.bold: rowRoot.accIssuer === ""
+                            opacity: rowRoot.accIssuer !== "" ? 0.68 : 1.0
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
                         }
 
                         Rectangle {
                             visible: rowRoot.justCopied
+                            Layout.preferredWidth: copiedLbl.implicitWidth + 12
+                            Layout.preferredHeight: 18
+                            Layout.alignment: Qt.AlignVCenter
                             color: Qt.rgba(Kirigami.Theme.positiveTextColor.r, Kirigami.Theme.positiveTextColor.g, Kirigami.Theme.positiveTextColor.b, 0.20)
                             radius: 9
-                            implicitWidth: copiedLbl.implicitWidth + 12
-                            implicitHeight: 18
 
-                            Text {
+                            PlasmaComponents3.Label {
                                 id: copiedLbl
                                 anchors.centerIn: parent
                                 text: i18n("Copied")
+                                textFormat: Text.PlainText
                                 color: Kirigami.Theme.positiveTextColor
-                                font.pixelSize: 10
+                                font.pointSize: Math.max(7, Math.round(Kirigami.Theme.smallFont.pointSize * 0.9))
                                 font.bold: true
                             }
                         }
                     }
 
+                    // Code + PieTimer / HOTP tag line
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: Kirigami.Units.smallSpacing * 2
 
-                        Text {
+                        PlasmaComponents3.Label {
                             Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
                             text: rowRoot.displayCode
+                            textFormat: Text.PlainText
                             color: (rowRoot.hideCodes && !rowRoot.tempRevealed)
                                 ? Kirigami.Theme.disabledTextColor
                                 : (rowRoot.expiring ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.highlightColor)
-                            font.pixelSize: 26
-                            font.weight: Font.Medium
-                            font.letterSpacing: 1.5
+                            font.pointSize: Math.max(16, Math.round((Kirigami.Theme.defaultFont.pointSize > 0 ? Kirigami.Theme.defaultFont.pointSize : 10) * 1.85))
+                            font.bold: true
+                            font.letterSpacing: 1.2
                             font.family: Kirigami.Theme.fixedWidthFont.family
+                            elide: Text.ElideRight
                         }
 
                         PieTimer {
-                            visible: rowRoot.accountData.type === "totp"
+                            visible: rowRoot.accType === "totp"
+                            Layout.preferredWidth: 24
+                            Layout.preferredHeight: 24
+                            Layout.minimumWidth: 24
+                            Layout.minimumHeight: 24
+                            Layout.alignment: Qt.AlignVCenter
                             fraction: rowRoot.timing.fractionRemaining
                             expiring: rowRoot.expiring
                         }
 
                         Rectangle {
-                            visible: rowRoot.accountData.type === "hotp"
+                            visible: rowRoot.accType === "hotp"
+                            Layout.preferredWidth: hotpLbl.implicitWidth + 10
+                            Layout.preferredHeight: 18
+                            Layout.alignment: Qt.AlignVCenter
                             color: "transparent"
                             border.color: Kirigami.Theme.disabledTextColor
                             border.width: 1
                             radius: 4
-                            opacity: 0.7
-                            implicitWidth: hotpLbl.implicitWidth + 8
-                            implicitHeight: 18
+                            opacity: 0.75
 
-                            Text {
+                            PlasmaComponents3.Label {
                                 id: hotpLbl
                                 anchors.centerIn: parent
                                 text: "HOTP"
+                                textFormat: Text.PlainText
                                 color: Kirigami.Theme.disabledTextColor
-                                font.pixelSize: 10
+                                font.pointSize: Math.max(7, Math.round(Kirigami.Theme.smallFont.pointSize * 0.9))
                                 font.bold: true
                             }
                         }
@@ -220,8 +254,8 @@ Rectangle {
 
                 PlasmaComponents3.ToolButton {
                     icon.name: "overflow-menu"
-                    implicitWidth: 28
-                    implicitHeight: 28
+                    Layout.preferredWidth: 28
+                    Layout.preferredHeight: 28
                     PlasmaComponents3.ToolTip.text: i18n("Account options")
                     PlasmaComponents3.ToolTip.visible: hovered
                     onClicked: {
@@ -231,10 +265,10 @@ Rectangle {
                 }
 
                 PlasmaComponents3.ToolButton {
-                    visible: rowRoot.accountData.type === "hotp"
+                    visible: rowRoot.accType === "hotp"
                     icon.name: "view-refresh"
-                    implicitWidth: 28
-                    implicitHeight: 28
+                    Layout.preferredWidth: 28
+                    Layout.preferredHeight: 28
                     PlasmaComponents3.ToolTip.text: i18n("Generate next HOTP code")
                     PlasmaComponents3.ToolTip.visible: hovered
                     onClicked: rowRoot.hotpRefreshRequested(rowRoot.accountData)
@@ -301,6 +335,7 @@ Rectangle {
             PlasmaComponents3.Label {
                 Layout.fillWidth: true
                 text: i18n("Delete this account?")
+                textFormat: Text.PlainText
                 color: Kirigami.Theme.negativeTextColor
                 font.bold: true
             }

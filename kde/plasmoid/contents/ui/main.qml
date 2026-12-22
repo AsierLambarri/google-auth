@@ -220,8 +220,9 @@ PlasmoidItem {
                         source: Qt.resolvedUrl("../images/gauth-color.svg")
                         sourceSize.width: 20
                         sourceSize.height: 20
-                        width: 20
-                        height: 20
+                        Layout.preferredWidth: 20
+                        Layout.preferredHeight: 20
+                        Layout.alignment: Qt.AlignVCenter
                     }
 
                     Kirigami.Heading {
@@ -287,8 +288,7 @@ PlasmoidItem {
                     PlasmaComponents3.Label {
                         Layout.margins: Kirigami.Units.smallSpacing * 2
                         text: i18n("TRANSFER & MANAGE")
-                        font.pixelSize: 11
-                        font.bold: true
+                        font: Kirigami.Theme.smallFont
                         opacity: 0.65
                     }
 
@@ -343,8 +343,7 @@ PlasmoidItem {
                     PlasmaComponents3.Label {
                         Layout.margins: Kirigami.Units.smallSpacing * 2
                         text: i18n("ADD ACCOUNT")
-                        font.pixelSize: 11
-                        font.bold: true
+                        font: Kirigami.Theme.smallFont
                         opacity: 0.65
                     }
 
@@ -455,6 +454,7 @@ PlasmoidItem {
                 visible: root.activePanel === "list" && root.loadError === "" && root.filteredAccounts.length > 0
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+                contentWidth: availableWidth
                 clip: true
 
                 ListView {
@@ -468,7 +468,9 @@ PlasmoidItem {
                     clip: true
 
                     delegate: AccountRow {
-                        width: accountListView.width - (Kirigami.Units.smallSpacing * 2)
+                        required property var modelData
+                        required property int index
+                        width: Math.max(0, accountListView.width - accountListView.leftMargin - accountListView.rightMargin)
                         accountData: modelData
                         nowMs: root.nowMs
                         hideCodes: Plasmoid.configuration.hideCodes
@@ -523,7 +525,7 @@ PlasmoidItem {
                 PlasmaComponents3.Label {
                     Layout.fillWidth: true
                     opacity: 0.72
-                    font.pixelSize: 12
+                    font: Kirigami.Theme.smallFont
                     text: root.accounts.length === 1
                         ? i18n("1 account")
                         : i18n("%1 accounts", root.accounts.length)
