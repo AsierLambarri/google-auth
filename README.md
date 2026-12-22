@@ -20,15 +20,28 @@ A native Linux panel applet for **GNOME Shell (45–48)** and **KDE Plasma 6 (Fe
 
 ## Installation
 
-Clone the repository and run the auto-detecting installer:
+### One-Line Install (Auto-detects GNOME vs KDE Plasma 6)
 
+```bash
+curl -fsSL https://raw.githubusercontent.com/AsierLambarri/google-auth/main/install.sh | bash
+```
+
+Pass flags if you want to target a specific desktop or uninstall:
+```bash
+# Force KDE Plasma 6 or GNOME explicitly:
+curl -fsSL https://raw.githubusercontent.com/AsierLambarri/google-auth/main/install.sh | bash -s -- --kde
+curl -fsSL https://raw.githubusercontent.com/AsierLambarri/google-auth/main/install.sh | bash -s -- --gnome
+
+# Uninstall (keeps your encrypted keyring/KWallet accounts intact):
+curl -fsSL https://raw.githubusercontent.com/AsierLambarri/google-auth/main/install.sh | bash -s -- --uninstall
+```
+
+Or install from a local git clone:
 ```bash
 git clone https://github.com/AsierLambarri/google-auth.git
 cd google-auth
 ./install.sh
 ```
-
-Or target a specific desktop explicitly:
 
 ### GNOME Shell (Ubuntu 24.04+, Fedora Workstation, Arch)
 ```bash
