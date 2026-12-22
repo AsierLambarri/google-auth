@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="22" fill="#202124"/>
+  <!-- Top vertical arm - Red -->
+  <path d="M24 8a4 4 0 0 1 4 4v12h-8V12a4 4 0 0 1 4-4z" fill="#EA4335"/>
+  <!-- Right upper diagonal - Yellow -->
+  <path d="M37.86 16a4 4 0 0 1-1.46 5.46L26 27.46l-4-6.93 10.4-6a4 4 0 0 1 5.46 1.47z" fill="#FBBC05"/>
+  <!-- Right lower diagonal - Green -->
+  <path d="M37.86 32a4 4 0 0 1-5.46 1.46L22 27.46l4-6.93 10.4 6a4 4 0 0 1 1.46 5.47z" fill="#34A853"/>
+  <!-- Bottom vertical arm - Blue -->
+  <path d="M24 40a4 4 0 0 1-4-4V24h8v12a4 4 0 0 1-4 4z" fill="#4285F4"/>
+  <!-- Left lower diagonal - Blue -->
+  <path d="M10.14 32a4 4 0 0 1 1.46-5.46L22 20.54l4 6.93-10.4 6A4 4 0 0 1 10.14 32z" fill="#4285F4"/>
+  <!-- Left upper diagonal - Red/Blue blend -> Red -->
+  <path d="M10.14 16a4 4 0 0 1 5.46-1.46l10.4 6-4 6.93-10.4-6A4 4 0 0 1 10.14 16z" fill="#EA4335"/>
+  <!-- Center hub -->
+  <circle cx="24" cy="24" r="5" fill="#ffffff"/>
+</svg>

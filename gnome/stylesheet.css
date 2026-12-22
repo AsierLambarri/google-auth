@@ -1,0 +1,455 @@
+/* Google Authenticator GNOME Shell 46 Dropdown Theme */
+
+.gauth-panel-icon {
+    icon-size: 16px;
+}
+
+.gauth-root-menu-item {
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+}
+
+.gauth-root-menu-item:hover,
+.gauth-root-menu-item:focus,
+.gauth-root-menu-item:active {
+    background-color: transparent !important;
+}
+
+.gauth-container {
+    width: 356px;
+    padding: 4px 8px 6px 8px;
+    spacing: 6px;
+}
+
+.gauth-container-qs {
+    width: 332px;
+    padding: 2px 4px 4px 4px;
+    spacing: 5px;
+}
+
+.gauth-qs-menu {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/* Header Bar */
+.gauth-header {
+    padding: 4px 4px 6px 4px;
+    spacing: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gauth-brand-box {
+    spacing: 8px;
+}
+
+.gauth-brand-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #e8eaed;
+    letter-spacing: 0.2px;
+}
+
+.gauth-header-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 99px;
+    color: #bdc1c6;
+    background-color: transparent;
+    transition-duration: 120ms;
+}
+
+.gauth-header-btn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+.gauth-header-btn-active {
+    background-color: rgba(138, 180, 248, 0.22);
+    color: #8ab4f8;
+}
+
+.gauth-add-fab-btn {
+    background-color: rgba(138, 180, 248, 0.16);
+    color: #8ab4f8;
+}
+
+.gauth-add-fab-btn:hover {
+    background-color: rgba(138, 180, 248, 0.30);
+    color: #d2e3fc;
+}
+
+/* Search Bar (Google Authenticator rounded pill) */
+.gauth-search-container {
+    padding: 2px 2px 2px 2px;
+}
+
+.gauth-search-entry {
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #e8eaed;
+    caret-color: #8ab4f8;
+}
+
+.gauth-search-entry:focus {
+    border-color: rgba(138, 180, 248, 0.65);
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.gauth-search-icon,
+.gauth-search-clear-icon {
+    color: #9aa0a6;
+    margin-right: 4px;
+}
+
+/* Scrollable Account List */
+.gauth-scroll-view {
+    max-height: 430px;
+}
+
+.gauth-scroll-view-qs {
+    max-height: 330px;
+}
+
+.gauth-accounts-list {
+    spacing: 2px;
+    padding: 2px 0;
+}
+
+/* Account Row */
+.gauth-account-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 2px 0;
+}
+
+.gauth-account-row:last-child {
+    border-bottom: none;
+}
+
+.gauth-account-header-wrapper {
+    spacing: 2px;
+}
+
+.gauth-account-card {
+    border-radius: 10px;
+    padding: 7px 8px 7px 10px;
+    background-color: transparent;
+    transition-duration: 120ms;
+}
+
+.gauth-account-card:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.gauth-account-card:active {
+    background-color: rgba(138, 180, 248, 0.14);
+}
+
+.gauth-just-copied {
+    background-color: rgba(129, 201, 149, 0.14) !important;
+}
+
+.gauth-account-card-inner {
+    spacing: 4px;
+}
+
+.gauth-account-top-row {
+    spacing: 8px;
+}
+
+.gauth-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+}
+
+.gauth-avatar-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.gauth-account-title-box {
+    spacing: 2px;
+}
+
+.gauth-account-issuer {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8eaed;
+}
+
+.gauth-account-name {
+    font-size: 12px;
+    font-weight: 400;
+    color: #9aa0a6;
+}
+
+.gauth-copied-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #81c995;
+    background-color: rgba(129, 201, 149, 0.16);
+    border-radius: 99px;
+    padding: 2px 7px;
+}
+
+.gauth-account-code-row {
+    padding-top: 2px;
+    spacing: 10px;
+}
+
+.gauth-code-label {
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    color: #8ab4f8;
+    font-feature-settings: "tnum" 1;
+}
+
+.gauth-code-expiring {
+    color: #f28b82;
+}
+
+.gauth-code-masked {
+    color: #9aa0a6;
+    letter-spacing: 2px;
+}
+
+.gauth-hotp-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9aa0a6;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+    padding: 1px 5px;
+}
+
+.gauth-row-side-controls {
+    spacing: 4px;
+    padding-right: 2px;
+}
+
+.gauth-row-icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 99px;
+    color: #9aa0a6;
+}
+
+.gauth-row-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #e8eaed;
+}
+
+.gauth-hotp-refresh-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 99px;
+    color: #8ab4f8;
+    background-color: rgba(138, 180, 248, 0.12);
+}
+
+.gauth-hotp-refresh-btn:hover {
+    background-color: rgba(138, 180, 248, 0.25);
+    color: #d2e3fc;
+}
+
+/* Inline Row Actions Drawer */
+.gauth-row-actions-drawer {
+    padding: 4px 8px 6px 8px;
+    spacing: 5px;
+}
+
+.gauth-drawer-pill-btn {
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    color: #e8eaed;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition-duration: 100ms;
+}
+
+.gauth-drawer-pill-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.gauth-drawer-btn-inner {
+    spacing: 4px;
+}
+
+.gauth-danger-icon-btn {
+    color: #f28b82;
+    background-color: rgba(242, 139, 130, 0.12);
+}
+
+.gauth-danger-icon-btn:hover,
+.gauth-danger-btn {
+    color: #202124;
+    background-color: #f28b82;
+    font-weight: 600;
+}
+
+.gauth-delete-prompt {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f28b82;
+}
+
+/* Sub-panels (Navigation Drawer & Quick Add) */
+.gauth-subpanel {
+    padding: 4px 2px 6px 2px;
+    spacing: 4px;
+}
+
+.gauth-subpanel-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #9aa0a6;
+    padding: 4px 8px 4px 8px;
+}
+
+.gauth-action-tile {
+    border-radius: 10px;
+    padding: 8px 10px;
+    background-color: rgba(255, 255, 255, 0.03);
+    transition-duration: 120ms;
+}
+
+.gauth-action-tile:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.gauth-action-tile-row {
+    spacing: 10px;
+}
+
+.gauth-action-tile-icon-bg {
+    width: 32px;
+    height: 32px;
+    border-radius: 99px;
+    background-color: rgba(138, 180, 248, 0.15);
+    color: #8ab4f8;
+}
+
+.gauth-action-tile-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8eaed;
+}
+
+.gauth-action-tile-subtitle {
+    font-size: 11px;
+    color: #9aa0a6;
+}
+
+/* Empty State */
+.gauth-empty-state {
+    padding: 18px 14px 14px 14px;
+    spacing: 10px;
+}
+
+.gauth-empty-icon {
+    margin-bottom: 2px;
+}
+
+.gauth-empty-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e8eaed;
+}
+
+.gauth-empty-subtitle {
+    font-size: 12px;
+    color: #9aa0a6;
+    text-align: center;
+}
+
+.gauth-primary-cta-btn {
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    background-color: #8ab4f8;
+    color: #202124;
+    margin-top: 4px;
+}
+
+.gauth-primary-cta-btn:hover {
+    background-color: #aecbfa;
+}
+
+.gauth-empty-secondary-row {
+    spacing: 8px;
+}
+
+.gauth-secondary-cta-btn {
+    border-radius: 18px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e8eaed;
+}
+
+.gauth-secondary-cta-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Toast Snackbar */
+.gauth-toast {
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    background-color: #303134;
+    color: #e8eaed;
+    border: 1px solid rgba(138, 180, 248, 0.25);
+    text-align: center;
+}
+
+/* Footer */
+.gauth-footer {
+    padding: 6px 4px 2px 6px;
+    spacing: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gauth-footer-status {
+    font-size: 11.5px;
+    color: #9aa0a6;
+}
+
+.gauth-footer-btn {
+    border-radius: 16px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #e8eaed;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.gauth-footer-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.gauth-footer-primary-btn {
+    background-color: rgba(138, 180, 248, 0.18);
+    color: #8ab4f8;
+    font-weight: 600;
+}
+
+.gauth-footer-primary-btn:hover {
+    background-color: rgba(138, 180, 248, 0.30);
+    color: #d2e3fc;
+}
+
+.gauth-footer-btn-inner {
+    spacing: 5px;
+}

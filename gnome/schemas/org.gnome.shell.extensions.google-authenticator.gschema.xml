@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.google-authenticator"
+          path="/org/gnome/shell/extensions/google-authenticator/">
+    <key name="display-mode" type="s">
+      <default>'panel'</default>
+      <summary>Display location</summary>
+      <description>Where to display Google Authenticator: 'panel' (top bar icon) or 'quick-settings' (inside the Quick Settings system menu).</description>
+    </key>
+    <key name="panel-position" type="s">
+      <default>'right'</default>
+      <summary>Top bar position</summary>
+      <description>Where to place the Authenticator icon in the GNOME top bar (left, center, or right).</description>
+    </key>
+    <key name="hide-codes" type="b">
+      <default>false</default>
+      <summary>Hide codes by default</summary>
+      <description>Mask OTP codes in the dropdown until clicked (privacy mode).</description>
+    </key>
+    <key name="close-on-copy" type="b">
+      <default>false</default>
+      <summary>Close menu after copying code</summary>
+      <description>Automatically close the top bar dropdown when you click an account to copy its code.</description>
+    </key>
+    <key name="show-issuer-icons" type="b">
+      <default>true</default>
+      <summary>Show service monogram badges</summary>
+      <description>Display a colored initial badge next to each account in the dropdown.</description>
+    </key>
+    <key name="notification-on-copy" type="b">
+      <default>true</default>
+      <summary>Show copy toast inside dropdown</summary>
+      <description>Display a confirmation banner when a code is copied to the clipboard.</description>
+    </key>
+  </schema>
+</schemalist>

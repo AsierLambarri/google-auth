@@ -1,0 +1,13 @@
+{
+  "uuid": "google-authenticator@asier",
+  "name": "Google Authenticator",
+  "description": "Google Authenticator-compatible TOTP/HOTP 2FA dropdown in the GNOME top bar with GNOME Keyring storage, webcam/screen QR scanning, and otpauth-migration transfer support.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.google-authenticator",
+  "version": 1
+}
